@@ -1,6 +1,18 @@
 export class Graph {
     neighbors: { [key: string]: string[] } = {}
 
+    get entries() {
+        return Object.entries(this.neighbors)
+    }
+
+    get keys() {
+        return Object.keys(this.neighbors)
+    }
+
+    get size() {
+        return this.keys.length
+    }
+
     addEdge(u: string, ...values: string[]) {
         this.neighbors[u] = [...(this.neighbors[u] || []), ...values]
     }
@@ -8,6 +20,14 @@ export class Graph {
     addUndirectedEdge(a: string, b: string) {
         this.addEdge(a, b)
         this.addEdge(b, a)
+    }
+
+    clone(): this {
+        const copy = new (this.constructor as new () => this)()
+        for (const [u, nbrs] of this.entries) {
+            copy.neighbors[u] = [...nbrs]
+        }
+        return copy
     }
 
     /**
